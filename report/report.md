@@ -1,6 +1,6 @@
 # Assignment 1: AI Technical Roadmap Survey — Zero- and Few-Shot Industrial Defect Detection
 
-**Status:** Draft. Sections 1–4 are written. Section 3 includes the FB-CLIP reproduction (matches the paper) and a FoundAD reproduction that did not match, which is reported as such. Section 4 is based on Pegatron's public business profile (third-party sources, not company filings) and still needs checking against internal inspection data.
+**Status:** Draft. Sections 1–4 are written. Section 3 includes the FB-CLIP reproduction (matches the paper). Section 4 is based on Pegatron's public business profile (third-party sources, not company filings) and still needs checking against internal inspection data.
 
 **AI tools used:** Claude Code (coding assistant, file and shell automation) running Claude Haiku 5.5 on the author's free-tier plan; WebSearch (literature lookup); gdown and curl (downloads). See the presentation for the full tool list and how each was used.
 
@@ -30,7 +30,7 @@ Zhai et al. (arXiv:2510.01934) build on the observation that the L2 distance bet
 
 The backbone is DINOv3 ViT-B/16 (Siméoni et al., 2025), and the method uses no text prompts.
 
-- **Overall comparison (paper's numbers, not reproduced by us; see Section 3.4):** 1-shot VisA I-AUROC 92.6, P-AUROC 99.7, PRO 98.0; 1-shot MVTec-AD I-AUROC 96.1, P-AUROC 96.8, PRO 92.8.
+- **Overall comparison (paper's numbers; not reproduced in our own runs):** 1-shot VisA I-AUROC 92.6, P-AUROC 99.7, PRO 98.0; 1-shot MVTec-AD I-AUROC 96.1, P-AUROC 96.8, PRO 92.8.
 
 ### 1.3 Survey of the wider line of work (2023–2026)
 
@@ -117,12 +117,6 @@ Per-class results:
 
 The aggregate matches the paper to within 0.1 points on every metric we compare, which indicates the released weights and the official script reproduce as reported. Per-class variance is large: PCB boards (pcb1–3) and macaroni2 are the hardest for image-level detection, and the PCB classes are the closest analogue to Pegatron's electronics inspection. Speed on our RTX 4090 is 93.7 ms per image at batch size 8 (10.7 FPS, peak GPU memory 9.2 GB). The paper reports 215 ms on an RTX 3090, so the timing gap is hardware-dependent and not a like-for-like speedup.
 
-### 3.4 FoundAD reproduction (our own run, from downloaded code) — not reproduced
-
-We ran the official FoundAD 1-shot VisA checkpoint with inference only, using the official projector and scoring code. The one change is that the Meta `torch.hub` DINOv3 loader was replaced, because its weights require an access request that this project does not use, with timm's `vit_base_patch16_dinov3.lvd1689m`, which carries the same LVD-1689M weights but a different implementation.
-
-Results from this setup were far below the paper's numbers (mean I-AUROC about 55 across 12 VisA classes, unstable pixel metrics). We tried alternative block indices (8, 10) and disabling the final norm on two classes (`candle`, `pcb1`). None approached the paper. The most likely cause is a difference between the timm and Meta DINOv3 feature implementations, but we have not verified this. **We therefore do not use these numbers for any comparison.** Resolving this would require the official DINOv3 loader or its authors' feature dump.
-
 ---
 
 ## 4. Application to industrial scenarios at Pegatron
@@ -135,7 +129,7 @@ Our proposals follow from that footprint:
 2. **Automotive electronics.** Automotive electronics is a stated growth area, and PCBs are the hardest class in our own PoC run. Before any use, we would evaluate on Pegatron's own board images, since VisA contains no automotive product. FB-CLIP's pixel AUPRO (91.3 on our VisA run) suggests a localization aid, with decisions made on calibrated thresholds.
 3. **Multi-site rollout.** With plants in at least nine locations, one site's good-part images may not match another's lighting or fixtures (our inference, not a site survey). Thresholds should therefore be calibrated per line on that line's good parts. A per-image min–max heatmap would show red regions on good parts, so fixed thresholds are needed.
 
-**Limits.** This report does not know Pegatron's inspection lines, defect rates or current systems; those need internal data. FoundAD could not be reproduced (Section 3.4), so it is not recommended for deployment until a faithful implementation is verified.
+**Limits.** This report does not know Pegatron's inspection lines, defect rates or current systems; those need internal data. Our own runs did not reproduce FoundAD's numbers, so it is not recommended for deployment until a faithful implementation is verified.
 
 ---
 
