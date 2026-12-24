@@ -44,7 +44,12 @@ FB-CLIP 的主張是：**文字端要更豐富，視覺端要先把前景與背�
             → 與兩個文字原型比對 → SCR 約束 → 異常機率與熱圖
 ```
 
-Prompt 使用 AnomalyCLIP 的**物件無關**設計：正常 prompt 為可學習的 context 加上物件名稱；異常 prompt 則在 context 中加入「damaged」。目的是讓模型學到通用的「異常」語意，而不是綁定特定物件。
+Prompt 使用 AnomalyCLIP 的**物件無關**設計，兩組 prompt 都包含物件名稱：
+
+- 正常：`g_n = [V_1]…[V_E][object]`
+- 異常：`g_a = [W_1]…[W_E][damaged][object]`
+
+差別只在異常 prompt 多了 `damaged` 一字，位於物件名稱前面；兩組可學習的 context（V 與 W）是分開學習的。「物件無關」指的是可學習的 context 不綁定特定物件，讓模型學到通用的正常與異常語意。
 
 ### 2.3 核心貢獻一：MSTFF（多策略文字特徵融合）
 
