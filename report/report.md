@@ -69,8 +69,6 @@ The backbone is DINOv3 ViT-B/16 (Siméoni et al., 2025), and the method uses no 
 | 2026 | CVPR | FB-CLIP | Foreground–background disentanglement | Zero-shot |
 | 2026 | ICLR | FoundAD | Feature manifold projection | Few-shot |
 
-The venue of MMAD (ICLR 2025) was re-checked against the ICLR proceedings in this audit. The other venues were recorded when the reference list was compiled and were not re-verified here; VAND is unverified (see References). Method descriptions for AA-CLIP, AF-CLIP and FAPrompt were corrected after checking the original papers; an earlier draft had mislabelled them.
-
 MMAD (arXiv:2410.09453) contributes a benchmark of 39,672 questions over 8,366 industrial images, covering seven subtasks. Its results show that commercial multimodal LLMs perform best but still weakly on fine-grained industrial knowledge and on comparing multiple images.
 
 ---
