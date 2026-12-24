@@ -129,34 +129,27 @@ The aggregate matches the paper to within 0.1 points on every metric we compare,
 - **Footprint:** plants in China, Mexico, Czech Republic, Vietnam, Indonesia, India, Malaysia, Taiwan and the US (at least nine locations).
 - **Source quality:** press and aggregator profiles; not checked against company filings.
 
-### 4.2 Proposals
+### 4.2 Proposal
 
-**(1) Server platform boards (AS205-2T1, AS400-2A1): a new defect type appears.** Suppose a defect type appears on a server board line that has no labeled examples yet. FB-CLIP does not learn the defect class: it scores each image against normal and abnormal text prototypes, so the screen can start the same day with no training and no collection step. Use it as follows.
+**Server platform boards (AS205-2T1, AS400-2A1): a new defect type appears.** Suppose a defect type appears on a server board line that has no labeled examples yet. FB-CLIP does not learn the defect class: it scores each image against normal and abnormal text prototypes, so the screen can start the same day with no training and no collection step. Use it as follows.
 
 1. **Score incoming images.** Run the released FB-CLIP on each board image at 518 × 518 with the authors' settings from Section 3.3. Each image receives an anomaly score and a pixel heatmap.
 2. **Set image-level thresholds.** The model outputs scores, not decisions. Choose thresholds on a small set of confirmed good boards from the same line (pilot or early production units), and check them on a small labeled set of good and defective boards. These sets are used for calibration and evaluation only, not for training.
 3. **Route flagged boards to human review.** An inspector checks each flagged board and uses the heatmap to find the region. The screen is a pre-filter; it does not make the final pass/fail decision.
 4. **Record every outcome.** Save each human decision with its image and score. Confirmed defects form the labeled set that a few-shot method (for example FoundAD or AnomalyDINO) would need, if the team later moves beyond zero-shot once a faithful implementation is verified.
 
-Points to watch:
+### 4.3 Cautions
 
+- **Internal data is required.** We do not know Pegatron's inspection lines, defect rates or current systems. Every proposal above needs validation on internal data before use.
 - **The threshold decides the result as much as the model does.** A threshold set on too few good boards gives frequent false alarms or misses. Measure the false-alarm rate on good boards from each line before use.
 - **PCB-type boards are the weakest case.** In our PoC run, image AUROC on pcb1–3 is 70.9–83.4, so a new defect on a board may be missed. Keep human review on every board, not only on the flagged ones.
-- **Use fixed thresholds.** Do not normalize each heatmap by its own min–max, because that shows red regions on good parts.
-- **Do not fine-tune on Pegatron data within this method.** Fine-tuning turns the approach into supervised or few-shot learning and changes what the results mean. If it is needed, report it as a different method.
+- **Automotive electronics.** Automotive electronics is a stated growth area, and PCBs are the hardest class in our PoC run. VisA contains no automotive product, so the PoC numbers do not transfer directly. Evaluate on Pegatron's own board images before any use. FB-CLIP's pixel AUPRO (91.3 on our VisA run) supports only a localization aid; accept/reject decisions use calibrated thresholds.
+- **Multi-site rollout.** With plants in at least nine locations (per public sources), one site's good-part images may not match another's lighting or fixtures. This is our inference, not the result of a site survey. Calibrate thresholds per line, using that line's good parts, and use fixed thresholds rather than per-image min–max normalization, which shows red regions even on good parts.
+- **No fine-tuning within this method.** Fine-tuning on Pegatron data turns the approach into supervised or few-shot learning and changes what the results mean. If it is needed, report it as a different method.
 - **Match the input setup.** Resolution, crop and preprocessing must match Section 3.3, or results cannot be compared with the PoC.
 - **Check speed and memory against the line.** In our run, inference took 93.7 ms per image on an RTX 4090 (10.7 FPS) with 9.2 GB of GPU memory at batch size 8. Compare this with the line's cycle time and the hardware available at the site. The paper's 215 ms figure is from an RTX 3090 and is not directly comparable.
 - **Expect domain shift.** The released weights were trained on MVTec, and our VisA results are zero-shot. Pegatron's boards are a further shift, so measure performance on them instead of assuming the VisA numbers carry over.
 - **Confirm the weights' licence.** The code is listed as MIT in the references, but this report does not establish the licence of the released weights. Confirm it before industrial use.
-
-**(2) Automotive electronics.** Automotive electronics is a stated growth area, and PCBs are the hardest class in our PoC run. VisA contains no automotive product, so the PoC numbers do not transfer directly. Before any use, evaluate on Pegatron's own board images. FB-CLIP's pixel AUPRO (91.3 on our VisA run) suggests using it as a localization aid: it highlights where a defect may be, while the accept/reject decision is made on calibrated thresholds.
-
-**(3) Multi-site rollout.** With plants in at least nine locations, one site's good-part images may not match another's lighting or fixtures. This is our inference, not the result of a site survey. Thresholds should therefore be calibrated per line, using that line's good parts. A per-image min–max heatmap would show red regions even on good parts, so fixed thresholds are needed rather than per-image normalization.
-
-### 4.3 Limits
-
-- This report does not know Pegatron's inspection lines, defect rates or current systems; these need internal data.
-- Our own runs did not reproduce FoundAD's numbers, so FoundAD is not recommended for deployment until a faithful implementation is verified.
 
 ---
 
