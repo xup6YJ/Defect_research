@@ -28,6 +28,7 @@ Defect_research/
 │   ├── data/              (ignored) VisA layout created by prepare_visa.py
 │   ├── external/          (ignored) cloned FB-CLIP and FoundAD repositories
 │   └── results/           (ignored) outputs of the scripts
+├── Claude.md              Project instructions and report format rules
 ├── .gitignore
 └── README.md
 ```
