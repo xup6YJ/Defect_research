@@ -75,21 +75,14 @@ MMAD [15] contributes a benchmark of 39,672 questions over 8,366 industrial imag
 
 ## 2. Technical roadmap
 
-The field has moved along three axes: from **text-driven** zero-shot methods (2023–2025) to **vision-only** foundation features (2024–2026), and from **image-level scores** to **patch-level manifold or memory scoring**. The roadmap below orders methods by how many normal images a team has on hand. Each method lists its venue and year, and each row states a limitation drawn from its paper (section numbers refer to the paper).
+The field has moved along three axes: from **text-driven** zero-shot methods (2023–2025) to **vision-only** foundation features (2024–2026), and from **image-level scores** to **patch-level manifold or memory scoring**. The roadmap below orders methods by how many normal images a team has on hand. Each method lists its venue and year, and each stage states its limitation in bold.
 
-| Stage | Method (venue, year) | Core idea | **Limitation** |
-|---|---|---|---|
-| **0 — Cold start** (no normal images) | WinCLIP (CVPR 2023) [5] | CLIP patch–text matching over sliding windows | Low-shot segmentation is unsolved: best F1-max under 60% despite pixel AUROC above 95%; logical anomalies may need normal references; tiny defects need finer local detail (Conclusion) |
-| | AnomalyCLIP (ICLR 2024) [7] | Object-agnostic learnable prompts | Lower results on medical data, partly attributed to the auxiliary data used for prompt learning (Sec. 4.2) |
-| | AdaCLIP (ECCV 2024) [8] | Hybrid static and dynamic learnable prompts | May fail on test data far from the auxiliary training data; more prompt parameters overfit (Sec. 5–6) |
-| | AA-CLIP (CVPR 2025) [11] | Anomaly-aware text anchors plus residual adapters | Signs of overfitting in full-shot training, suggesting adaptation saturates (Sec. 5) |
-| | FB-CLIP (CVPR 2026) [1] | Foreground–background disentanglement | 3.3 GB memory and 215 ms inference; over-responds to PCB material and colour changes; misses subtle pin defects (Appendix H) |
-| **1 — First normal samples** (1–4 images) | AnomalyDINO (WACV 2025) [10] | DINOv2 patch nearest-neighbour scoring | Designed for low-level anomalies: chance level (AUROC 50.2) on the semantic "cable swap" case; results depend on the reference image; rotation augmentation hurts some categories (Appendix B–C) |
-| | FoundAD (ICLR 2026) [3] | DINOv3 features with a projector to the normal manifold | Fails when object orientation differs from training, since there is no alignment; projector sees only normal data; not generative, so masks cannot be completed (Sec. 3.4, reported failure cases) |
-| | PatchEAD (WACV 2026) [14] | Patch-only visual prompting, no text | May miss non-visual anomalies; small regions give patch features hard to separate from normal ones; one attention-mask threshold for all objects (Sec. 4.5, 5) |
-| | PatchCore (CVPR 2022) [17] | Memory bank of mid-level patch features | Applicability depends on how well pretrained features transfer to the target data (Sec. 5) |
-| **2 — Production** (hundreds of normal images, few defects) | CutPaste (CVPR 2021) [22] | Self-supervised training on normal images with synthetic cut-and-paste defects | Synthetic defects are only a rough proxy for real ones; failure cases are not exhaustive; small learning rates converge slowly and early stopping is hard (Sec. 5.4, App. A.3, B.1) |
-| **3 — Explanation and triage** | MMAD benchmark (ICLR 2025) [15] | Multiple-choice evaluation of multimodal LLMs on industrial anomaly questions | Models are weak on fine-grained industrial knowledge and multi-image reasoning; annotations need human supervision; only one commercial model was tested because of cost (Sec. 4.3, App. A.5) |
+| Stage | Methods (venue, year) | **Limitation** |
+|---|---|---|
+| **0 — Cold start** (no normal images) | WinCLIP (CVPR 2023) [5]; AnomalyCLIP (ICLR 2024) [7]; AdaCLIP (ECCV 2024) [8]; AA-CLIP (CVPR 2025) [11]; FB-CLIP (CVPR 2026) [1] | Fine defects and low-shot segmentation stay weak (WinCLIP F1-max below 60%); results depend on auxiliary training data and can overfit; FB-CLIP needs 3.3 GB and 215 ms per image and over-responds to PCB appearance changes |
+| **1 — First normal samples** (1–4 images) | AnomalyDINO (WACV 2025) [10]; FoundAD (ICLR 2026) [3]; PatchEAD (WACV 2026) [14]; PatchCore (CVPR 2022) [17] | Results depend on the reference image and on how well pretrained features transfer; orientation changes, non-visual anomalies and very small defects are missed; AnomalyDINO is at chance level on semantic cable swaps |
+| **2 — Production** (hundreds of normal images, few defects) | CutPaste (CVPR 2021) [22] | Synthetic defects are only a rough proxy for real ones; training is sensitive to learning rate and early stopping |
+| **3 — Explanation and triage** | MMAD benchmark (ICLR 2025) [15] | Multimodal LLMs are weak on fine-grained industrial knowledge; benchmark labels need human checks; only one commercial model was tested, because of cost |
 
 Stage 3 is a benchmark rather than a deployable method. It shows that current models are useful for operator support, not for pass/fail decisions.
 
