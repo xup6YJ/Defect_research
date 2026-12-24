@@ -80,7 +80,7 @@ Classical methods such as SPADE and PatchCore need many normal images per catego
 
 ### 3.2 What the newer methods change
 
-- **Zero-shot CLIP methods** remove the need for any normal image but, in our reading, are limited by CLIP's input resolution for fine defects (not measured in this report). FB-CLIP's paper reports pixel-level VisA AUROC 96.3 and PRO 91.4.
+- **Zero-shot CLIP methods** remove the need for any normal image but, in our reading, are limited by CLIP's input resolution for fine defects (not measured in this report). FB-CLIP's paper reports pixel-level VisA AUROC 96.3 and AUPRO 91.4.
 - **Foundation-feature few-shot methods** (FoundAD) use one to four normal images and reach VisA pixel AUROC 99.7 at 1-shot, per the paper.
 
 These are the authors' numbers under their own protocols. They are not directly comparable to each other or to our PoC, because the protocols differ (shot count, K, input resolution and the PRO integration limit).
@@ -92,28 +92,32 @@ Both methods were run on the same VisA test set, with the same FB-CLIP dataset l
 - **FB-CLIP (zero-shot):** the official test script and released MVTec-trained weights. No VisA images are used.
 - **PatchCore (1-shot):** ImageNet WideResNet-50-2 features (layer2 + layer3, 3 × 3 local averaging, 1024-d). Each class has one memory bank, built from one normal VisA training image chosen with seed 111. ImageNet normalisation is used because that is what the backbone was trained with. This is the only intended difference from FB-CLIP's setup.
 
-| Class | FB-CLIP Pixel AUROC | FB-CLIP Pixel AUPRO | FB-CLIP Image AUROC | FB-CLIP Image AP | PatchCore Pixel AUROC | PatchCore Pixel AUPRO | PatchCore Image AUROC | PatchCore Image AP |
-|---|---|---|---|---|---|---|---|---|
-| candle | 98.8 | 95.9 | 92.1 | 93.5 | 99.0 | 97.3 | 91.8 | 91.3 |
-| capsules | 97.3 | 91.1 | 94.2 | 97.1 | 95.9 | 83.0 | 78.1 | 85.6 |
-| cashew | 96.5 | 97.1 | 94.3 | 97.5 | 94.7 | 94.7 | 94.7 | 97.5 |
-| chewinggum | 99.5 | 94.0 | 98.6 | 99.4 | 98.9 | 83.9 | 97.5 | 98.9 |
-| fryum | 96.1 | 94.0 | 97.0 | 98.7 | 88.8 | 74.7 | 82.9 | 91.2 |
-| macaroni1 | 99.5 | 96.8 | 89.6 | 90.6 | 97.6 | 82.9 | 72.9 | 74.9 |
-| macaroni2 | 98.7 | 90.8 | 76.0 | 76.5 | 92.8 | 72.1 | 57.0 | 55.6 |
-| pcb1 | 93.6 | 86.3 | 83.4 | 83.4 | 97.1 | 65.8 | 40.8 | 52.6 |
-| pcb2 | 92.6 | 80.9 | 81.3 | 80.5 | 97.8 | 89.0 | 87.0 | 89.6 |
-| pcb3 | 89.5 | 81.7 | 70.9 | 74.7 | 97.5 | 85.0 | 67.3 | 71.9 |
-| pcb4 | 95.5 | 90.7 | 96.8 | 96.8 | 94.9 | 76.2 | 97.3 | 96.4 |
-| pipe_fryum | 98.2 | 96.2 | 99.4 | 99.7 | 98.9 | 96.0 | 98.1 | 99.1 |
-| **Mean** | **96.3** | **91.3** | **89.5** | **90.7** | **96.2** | **83.4** | **80.4** | **83.7** |
+<table>
+<thead>
+<tr><th rowspan="2">Class</th><th colspan="4">FB-CLIP, zero-shot (ours)</th><th colspan="4">PatchCore, 1-shot (ours)</th></tr>
+<tr><th>Pixel AUROC</th><th>Pixel AUPRO</th><th>Image AUROC</th><th>Image AP</th><th>Pixel AUROC</th><th>Pixel AUPRO</th><th>Image AUROC</th><th>Image AP</th></tr>
+</thead><tbody>
+<tr><td>candle</td><td>98.8</td><td>95.9</td><td>92.1</td><td>93.5</td><td>99.0</td><td>97.3</td><td>91.8</td><td>91.3</td></tr>
+<tr><td>capsules</td><td>97.3</td><td>91.1</td><td>94.2</td><td>97.1</td><td>95.9</td><td>83.0</td><td>78.1</td><td>85.6</td></tr>
+<tr><td>cashew</td><td>96.5</td><td>97.1</td><td>94.3</td><td>97.5</td><td>94.7</td><td>94.7</td><td>94.7</td><td>97.5</td></tr>
+<tr><td>chewinggum</td><td>99.5</td><td>94.0</td><td>98.6</td><td>99.4</td><td>98.9</td><td>83.9</td><td>97.5</td><td>98.9</td></tr>
+<tr><td>fryum</td><td>96.1</td><td>94.0</td><td>97.0</td><td>98.7</td><td>88.8</td><td>74.7</td><td>82.9</td><td>91.2</td></tr>
+<tr><td>macaroni1</td><td>99.5</td><td>96.8</td><td>89.6</td><td>90.6</td><td>97.6</td><td>82.9</td><td>72.9</td><td>74.9</td></tr>
+<tr><td>macaroni2</td><td>98.7</td><td>90.8</td><td>76.0</td><td>76.5</td><td>92.8</td><td>72.1</td><td>57.0</td><td>55.6</td></tr>
+<tr><td>pcb1</td><td>93.6</td><td>86.3</td><td>83.4</td><td>83.4</td><td>97.1</td><td>65.8</td><td>40.8</td><td>52.6</td></tr>
+<tr><td>pcb2</td><td>92.6</td><td>80.9</td><td>81.3</td><td>80.5</td><td>97.8</td><td>89.0</td><td>87.0</td><td>89.6</td></tr>
+<tr><td>pcb3</td><td>89.5</td><td>81.7</td><td>70.9</td><td>74.7</td><td>97.5</td><td>85.0</td><td>67.3</td><td>71.9</td></tr>
+<tr><td>pcb4</td><td>95.5</td><td>90.7</td><td>96.8</td><td>96.8</td><td>94.9</td><td>76.2</td><td>97.3</td><td>96.4</td></tr>
+<tr><td>pipe_fryum</td><td>98.2</td><td>96.2</td><td>99.4</td><td>99.7</td><td>98.9</td><td>96.0</td><td>98.1</td><td>99.1</td></tr>
+<tr><td><b>Mean</b></td><td><b>96.3</b></td><td><b>91.3</b></td><td><b>89.5</b></td><td><b>90.7</b></td><td><b>96.2</b></td><td><b>83.4</b></td><td><b>80.4</b></td><td><b>83.7</b></td></tr>
+</tbody></table>
 
 Key points:
 
 - **Our FB-CLIP run matches the paper** to within 0.1 points on every VisA mean metric (paper: image AUROC 89.5, AP 90.7, pixel AUROC 96.3, AUPRO 91.4).
 - **Localisation:** PatchCore with one reference image matches FB-CLIP on pixel AUROC (96.2 vs. 96.3). It is clearly lower on AUPRO (83.4 vs. 91.3).
 - **Image level:** PatchCore is lower on AUROC (80.4 vs. 89.5) and AP (83.7 vs. 90.7).
-- **Hard classes:** for both methods, the PCB classes (pcb1–3) and macaroni2 are the weakest at image level. The PCB classes are the closest analogue to Pegatron's electronics inspection. PatchCore's pcb1 image AUROC of 40.8 depends heavily on which reference image was chosen.
+- **Hard classes:** for both methods, the PCB classes (pcb1–3) and macaroni2 are the weakest at image level. The PCB classes are the closest analogue to Pegatron's electronics inspection. PatchCore's pcb1 image AUROC of 40.8 may depend on which reference image was chosen (not measured).
 - **Speed:** FB-CLIP takes 93.7 ms per image on our RTX 4090 (batch 8), and PatchCore takes 5.7 ms. The paper reports 215 ms for FB-CLIP on different hardware, so the timing comparison is not like-for-like.
 - **Caveats:** one seed, one reference image per class, so the PatchCore numbers have unmeasured variance. The FoundAD paper's PatchCore numbers (63.7 MVTec, 58.9 VisA, Section 3.1) use a multi-class, one-model protocol, so they are not comparable to these per-class results.
 
@@ -131,7 +135,7 @@ Key points:
 
 ### 4.2 Proposal
 
-**Server platform boards (AS205-2T1, AS400-2A1): a new defect type appears.** Suppose a defect type appears on a server board line that has no labeled examples yet. FB-CLIP does not learn the defect class: it scores each image against normal and abnormal text prototypes, so the screen can start the same day with no training and no collection step. Use it as follows.
+**Server platform boards (AS205-2T1, AS400-2A1): new board designs with no labeled defects yet.** New server platforms are new board designs, so their defect types may have no labeled examples at launch (our inference; Pegatron's line data was not checked). FB-CLIP does not learn the defect class: it scores each image against normal and abnormal text prototypes, so the screen can start the same day with no training and no collection step. Use it as follows.
 
 1. **Score incoming images.** Run the released FB-CLIP on each board image at 518 × 518 with the authors' settings from Section 3.3. Each image receives an anomaly score and a pixel heatmap.
 2. **Set image-level thresholds.** The model outputs scores, not decisions. Choose thresholds on a small set of confirmed good boards from the same line (pilot or early production units), and check them on a small labeled set of good and defective boards. These sets are used for calibration and evaluation only, not for training.
