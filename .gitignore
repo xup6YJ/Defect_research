@@ -1,0 +1,11 @@
+# large local artifacts: datasets, checkpoints, external repos, PoC outputs
+poc/data/
+poc/external/
+poc/results/
+env/
+*.pth
+*.pt
+*.pth.tar
+*.safetensors
+*.zip
+*.tar
