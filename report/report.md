@@ -68,7 +68,7 @@ The field has moved along three axes: from **text-driven** zero-shot (2023–202
 
 **Stage 3 — Explanation and triage:** Multimodal LLMs (MMAD benchmark) to describe a defect in words and route it to a human. These are useful for operator support but not yet reliable enough to make pass/fail decisions alone.
 
-Our PoC covers Stage 0 (FB-CLIP, verified against the paper's VisA numbers) and Stage 1 (FoundAD, not reproduced). Stages 2 and 3 are future work.
+Our own PoC runs cover Stage 0 (FB-CLIP, matching the paper's VisA numbers) and Stage 1 (FoundAD, not reproduced). Stages 2 and 3 are future work.
 
 ---
 
@@ -85,7 +85,9 @@ Classical methods such as SPADE and PatchCore need many normal images per catego
 
 These are the authors' numbers under their own protocols. They are not directly comparable to each other or to our PoC, because the protocols differ (shot count, K, input resolution and the PRO integration limit).
 
-### 3.3 PoC results
+### 3.3 PoC results (our own runs from downloaded code)
+
+Everything in this subsection was produced by us by running the authors' released code and weights. None of these numbers are taken from the paper, except where the table says so.
 
 We ran the official FB-CLIP test script on VisA with the released MVTec-trained weights (zero-shot: no VisA data used for training), at 518 × 518 with the authors' settings (depth 9, n_ctx 12, t_n_ctx 4, σ = 4, Gaussian filtering).
 
@@ -115,7 +117,7 @@ Per-class results:
 
 The aggregate matches the paper to within 0.1 points on every metric we compare, which indicates the released weights and the official script reproduce as reported. Per-class variance is large: PCB boards (pcb1–3) and macaroni2 are the hardest for image-level detection, and the PCB classes are the closest analogue to Pegatron's electronics inspection. Speed on our RTX 4090 is 93.7 ms per image at batch size 8 (10.7 FPS, peak GPU memory 9.2 GB). The paper reports 215 ms on an RTX 3090, so the timing gap is hardware-dependent and not a like-for-like speedup.
 
-### 3.4 FoundAD reproduction — not reproduced
+### 3.4 FoundAD reproduction (our own run, from downloaded code) — not reproduced
 
 We ran the official FoundAD 1-shot VisA checkpoint with inference only, using the official projector and scoring code. The one change is that the Meta `torch.hub` DINOv3 loader was replaced, because its weights require an access request that this project does not use, with timm's `vit_base_patch16_dinov3.lvd1689m`, which carries the same LVD-1689M weights but a different implementation.
 
@@ -129,8 +131,8 @@ Public sources describe Pegatron as a maker of notebooks and desktops, motherboa
 
 Our proposals follow from that footprint:
 
-1. **Server platform boards (AS205-2T1, AS400-2A1).** A new board revision has no defect history at launch. FB-CLIP's zero-shot mode can screen such boards without a collection step. Our PoC shows it is weakest on PCB-type classes (VisA image AUROC 70.9–83.4 for pcb1–3), so its output should route parts to human review rather than decide pass/fail on its own.
-2. **Automotive electronics.** Automotive electronics is a stated growth area, and PCBs are the hardest class in our PoC. Before any use, we would evaluate on Pegatron's own board images, since VisA contains no automotive product. FB-CLIP's pixel AUPRO (91.3 on our VisA run) suggests a localization aid, with decisions made on calibrated thresholds.
+1. **Server platform boards (AS205-2T1, AS400-2A1).** A new board revision has no defect history at launch. FB-CLIP's zero-shot mode can screen such boards without a collection step. Our own PoC run (Section 3.3) shows it is weakest on PCB-type classes (VisA image AUROC 70.9–83.4 for pcb1–3), so its output should route parts to human review rather than decide pass/fail on its own.
+2. **Automotive electronics.** Automotive electronics is a stated growth area, and PCBs are the hardest class in our own PoC run. Before any use, we would evaluate on Pegatron's own board images, since VisA contains no automotive product. FB-CLIP's pixel AUPRO (91.3 on our VisA run) suggests a localization aid, with decisions made on calibrated thresholds.
 3. **Multi-site rollout.** With plants in at least nine locations, one site's good-part images may not match another's lighting or fixtures (our inference, not a site survey). Thresholds should therefore be calibrated per line on that line's good parts. A per-image min–max heatmap would show red regions on good parts, so fixed thresholds are needed.
 
 **Limits.** This report does not know Pegatron's inspection lines, defect rates or current systems; those need internal data. FoundAD could not be reproduced (Section 3.4), so it is not recommended for deployment until a faithful implementation is verified.
