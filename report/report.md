@@ -121,15 +121,26 @@ The aggregate matches the paper to within 0.1 points on every metric we compare,
 
 ## 4. Application to industrial scenarios at Pegatron
 
-Public sources describe Pegatron as a maker of notebooks and desktops, motherboards, smartphones, and networking and broadband devices, and as a company growing its servers and automotive electronics businesses. Digitimes reports a growth strategy built on servers and automotive electronics to reduce reliance on iPhone assembly, and two 2025 server platforms, AS205-2T1 and AS400-2A1. Pegatron's facilities are listed in China, Mexico, the Czech Republic, Vietnam, Indonesia, India, Malaysia, Taiwan and the US. These facts come from press and aggregator profiles; we did not check them against company filings.
+### 4.1 Background
 
-Our proposals follow from that footprint:
+- **Products:** notebooks and desktops, motherboards, smartphones, networking and broadband devices.
+- **Growth areas:** servers and automotive electronics. Digitimes reports this strategy aims to reduce reliance on iPhone assembly.
+- **2025 server platforms:** AS205-2T1, AS400-2A1.
+- **Footprint:** plants in China, Mexico, Czech Republic, Vietnam, Indonesia, India, Malaysia, Taiwan and the US (at least nine locations).
+- **Source quality:** press and aggregator profiles; not checked against company filings.
 
-1. **Server platform boards (AS205-2T1, AS400-2A1).** A new board revision has no defect history at launch. FB-CLIP's zero-shot mode can screen such boards without a collection step. Our own PoC run (Section 3.3) shows it is weakest on PCB-type classes (VisA image AUROC 70.9–83.4 for pcb1–3), so its output should route parts to human review rather than decide pass/fail on its own.
-2. **Automotive electronics.** Automotive electronics is a stated growth area, and PCBs are the hardest class in our own PoC run. Before any use, we would evaluate on Pegatron's own board images, since VisA contains no automotive product. FB-CLIP's pixel AUPRO (91.3 on our VisA run) suggests a localization aid, with decisions made on calibrated thresholds.
-3. **Multi-site rollout.** With plants in at least nine locations, one site's good-part images may not match another's lighting or fixtures (our inference, not a site survey). Thresholds should therefore be calibrated per line on that line's good parts. A per-image min–max heatmap would show red regions on good parts, so fixed thresholds are needed.
+### 4.2 Proposals
 
-**Limits.** This report does not know Pegatron's inspection lines, defect rates or current systems; those need internal data. Our own runs did not reproduce FoundAD's numbers, so it is not recommended for deployment until a faithful implementation is verified.
+**(1) Server platform boards (AS205-2T1, AS400-2A1).** A new board revision has no defect history at launch, so there are no defect samples to train or tune a supervised model. FB-CLIP's zero-shot mode can screen such boards without a collection step. Our PoC run (Section 3.3) shows it is weakest on PCB-type classes (VisA image AUROC 70.9–83.4 for pcb1–3). Its output should therefore route parts to human review rather than decide pass/fail on its own. Suggested action: run zero-shot screening as a pre-filter on the new board's images, send flagged parts to human review, and measure how often good boards are flagged before launch.
+
+**(2) Automotive electronics.** Automotive electronics is a stated growth area, and PCBs are the hardest class in our PoC run. VisA contains no automotive product, so the PoC numbers do not transfer directly. Before any use, evaluate on Pegatron's own board images. FB-CLIP's pixel AUPRO (91.3 on our VisA run) suggests using it as a localization aid: it highlights where a defect may be, while the accept/reject decision is made on calibrated thresholds.
+
+**(3) Multi-site rollout.** With plants in at least nine locations, one site's good-part images may not match another's lighting or fixtures. This is our inference, not the result of a site survey. Thresholds should therefore be calibrated per line, using that line's good parts. A per-image min–max heatmap would show red regions even on good parts, so fixed thresholds are needed rather than per-image normalization.
+
+### 4.3 Limits
+
+- This report does not know Pegatron's inspection lines, defect rates or current systems; these need internal data.
+- Our own runs did not reproduce FoundAD's numbers, so FoundAD is not recommended for deployment until a faithful implementation is verified.
 
 ---
 
