@@ -1,8 +1,23 @@
 # Assignment 1: AI Technical Roadmap Survey — Zero- and Few-Shot Industrial Defect Detection
 
-**Status:** Draft. Sections 1–4 are written. Section 3 includes the FB-CLIP reproduction (matches the paper). Section 4 is based on Pegatron's public business profile (third-party sources, not company filings) and still needs checking against internal inspection data.
-
 **AI tools used:** Claude Code (coding assistant, file and shell automation) running Claude Haiku 5.5 on the author's free-tier plan; WebSearch (literature lookup); gdown and curl (downloads). See the presentation for the full tool list and how each was used.
+
+**Contents**
+
+1. Problems, methods and contributions of the reviewed papers
+   - 1.1 FB-CLIP (CVPR 2026)
+   - 1.2 FoundAD (ICLR 2026)
+   - 1.3 Survey of the wider line of work (2023–2026)
+2. Technical roadmap
+3. Comparison with traditional techniques
+   - 3.1 Traditional baselines
+   - 3.2 What the newer methods change
+   - 3.3 Comparison on VisA: FB-CLIP vs. PatchCore
+4. Application to industrial scenarios at Pegatron
+   - 4.1 Background
+   - 4.2 Proposal
+   - 4.3 Cautions
+References
 
 ---
 
