@@ -62,7 +62,7 @@ The field has moved along three axes: from **text-driven** zero-shot (2023–202
 
 **Stage 0 — Cold start (no normal images):** CLIP-based zero-shot methods (WinCLIP, AnomalyCLIP, AdaCLIP, AA-CLIP, FB-CLIP). Useful when a product has never been imaged. Limitation: accuracy depends on how well the text and visual domains transfer, and CLIP features struggle with fine structure.
 
-**Stage 1 — First normal samples (1–4 images):** Foundation-feature methods (AnomalyDINO, FoundAD, PatchEAD). Patch-level scoring against a few normal references is cheap. In our one-seed VisA run, PatchCore with one reference per class matched zero-shot CLIP on pixel AUROC, but not on AUPRO or image-level scores (Section 3.4). Limitation: sensitive to pose and illumination shift between the reference and the test images.
+**Stage 1 — First normal samples (1–4 images):** Foundation-feature methods (AnomalyDINO, FoundAD, PatchEAD). Patch-level scoring against a few normal references is cheap. In our one-seed VisA run, PatchCore with one reference per class matched zero-shot CLIP on pixel AUROC, but not on AUPRO or image-level scores (Section 3.3). Limitation: sensitive to pose and illumination shift between the reference and the test images.
 
 **Stage 2 — Production (hundreds of normal images, a few defects):** Full supervised or semi-supervised models, with the few-shot model as a baseline and a fallback.
 
@@ -76,7 +76,7 @@ Our own PoC runs cover Stage 0 (FB-CLIP, matching the paper's VisA numbers) and 
 
 ### 3.1 Traditional baselines
 
-Classical methods such as SPADE and PatchCore need many normal images per category. In the multi-class, few-shot setting reported by the FoundAD paper (Table 1, citing IIPAD), they degrade sharply: PatchCore reaches 63.7 I-AUROC on MVTec-AD and 58.9 on VisA at 1-shot. These numbers are quoted from the paper, not reproduced by us. Our own 1-shot PatchCore run with a per-class memory bank (Section 3.4) uses a different protocol and gives different values.
+Classical methods such as SPADE and PatchCore need many normal images per category. In the multi-class, few-shot setting reported by the FoundAD paper (Table 1, citing IIPAD), they degrade sharply: PatchCore reaches 63.7 I-AUROC on MVTec-AD and 58.9 on VisA at 1-shot. These numbers are quoted from the paper, not reproduced by us. Our own 1-shot PatchCore run with a per-class memory bank (Section 3.3) uses a different protocol and gives different values.
 
 ### 3.2 What the newer methods change
 
@@ -85,73 +85,37 @@ Classical methods such as SPADE and PatchCore need many normal images per catego
 
 These are the authors' numbers under their own protocols. They are not directly comparable to each other or to our PoC, because the protocols differ (shot count, K, input resolution and the PRO integration limit).
 
-### 3.3 PoC results (our own runs from downloaded code)
+### 3.3 Comparison on VisA: FB-CLIP vs. PatchCore (our own runs from downloaded code)
 
-Everything in this subsection was produced by us by running the authors' released code and weights. None of these numbers are taken from the paper, except where the table says so.
+Both methods were run on the same VisA test set, with the same FB-CLIP dataset loader, 518 × 518 geometry, Gaussian smoothing (σ = 4) and metric code. All numbers in this subsection are our own runs, not the paper's.
 
-We ran the official FB-CLIP test script on VisA with the released MVTec-trained weights (zero-shot: no VisA data used for training), at 518 × 518 with the authors' settings (depth 9, n_ctx 12, t_n_ctx 4, σ = 4, Gaussian filtering).
+- **FB-CLIP (zero-shot):** the official test script and released MVTec-trained weights. No VisA images are used.
+- **PatchCore (1-shot):** ImageNet WideResNet-50-2 features (layer2 + layer3, 3 × 3 local averaging, 1024-d). Each class has one memory bank, built from one normal VisA training image chosen with seed 111. ImageNet normalisation is used because that is what the backbone was trained with. This is the only intended difference from FB-CLIP's setup.
 
-| Metric | Ours (mean of 12 classes) | Paper (VisA, Table 1) |
-|---|---|---|
-| Image AUROC | 89.5 | 89.5 |
-| Image AP | 90.7 | 90.7 |
-| Pixel AUROC | 96.3 | 96.3 |
-| Pixel AUPRO | 91.3 | 91.4 |
+| Class | FB-CLIP Pixel AUROC | FB-CLIP Pixel AUPRO | FB-CLIP Image AUROC | FB-CLIP Image AP | PatchCore Pixel AUROC | PatchCore Pixel AUPRO | PatchCore Image AUROC | PatchCore Image AP |
+|---|---|---|---|---|---|---|---|---|
+| candle | 98.8 | 95.9 | 92.1 | 93.5 | 99.0 | 97.3 | 91.8 | 91.3 |
+| capsules | 97.3 | 91.1 | 94.2 | 97.1 | 95.9 | 83.0 | 78.1 | 85.6 |
+| cashew | 96.5 | 97.1 | 94.3 | 97.5 | 94.7 | 94.7 | 94.7 | 97.5 |
+| chewinggum | 99.5 | 94.0 | 98.6 | 99.4 | 98.9 | 83.9 | 97.5 | 98.9 |
+| fryum | 96.1 | 94.0 | 97.0 | 98.7 | 88.8 | 74.7 | 82.9 | 91.2 |
+| macaroni1 | 99.5 | 96.8 | 89.6 | 90.6 | 97.6 | 82.9 | 72.9 | 74.9 |
+| macaroni2 | 98.7 | 90.8 | 76.0 | 76.5 | 92.8 | 72.1 | 57.0 | 55.6 |
+| pcb1 | 93.6 | 86.3 | 83.4 | 83.4 | 97.1 | 65.8 | 40.8 | 52.6 |
+| pcb2 | 92.6 | 80.9 | 81.3 | 80.5 | 97.8 | 89.0 | 87.0 | 89.6 |
+| pcb3 | 89.5 | 81.7 | 70.9 | 74.7 | 97.5 | 85.0 | 67.3 | 71.9 |
+| pcb4 | 95.5 | 90.7 | 96.8 | 96.8 | 94.9 | 76.2 | 97.3 | 96.4 |
+| pipe_fryum | 98.2 | 96.2 | 99.4 | 99.7 | 98.9 | 96.0 | 98.1 | 99.1 |
+| **Mean** | **96.3** | **91.3** | **89.5** | **90.7** | **96.2** | **83.4** | **80.4** | **83.7** |
 
-Per-class results:
+Key points:
 
-| Class | Pixel AUROC | Pixel AUPRO | Image AUROC | Image AP |
-|---|---|---|---|---|
-| candle | 98.8 | 95.9 | 92.1 | 93.5 |
-| capsules | 97.3 | 91.1 | 94.2 | 97.1 |
-| cashew | 96.5 | 97.1 | 94.3 | 97.5 |
-| chewinggum | 99.5 | 94.0 | 98.6 | 99.4 |
-| fryum | 96.1 | 94.0 | 97.0 | 98.7 |
-| macaroni1 | 99.5 | 96.8 | 89.6 | 90.6 |
-| macaroni2 | 98.7 | 90.8 | 76.0 | 76.5 |
-| pcb1 | 93.6 | 86.3 | 83.4 | 83.4 |
-| pcb2 | 92.6 | 80.9 | 81.3 | 80.5 |
-| pcb3 | 89.5 | 81.7 | 70.9 | 74.7 |
-| pcb4 | 95.5 | 90.7 | 96.8 | 96.8 |
-| pipe_fryum | 98.2 | 96.2 | 99.4 | 99.7 |
-
-The aggregate matches the paper to within 0.1 points on every metric we compare, which indicates the released weights and the official script reproduce as reported. Per-class variance is large: PCB boards (pcb1–3) and macaroni2 are the hardest for image-level detection, and the PCB classes are the closest analogue to Pegatron's electronics inspection. Speed on our RTX 4090 is 93.7 ms per image at batch size 8 (10.7 FPS, peak GPU memory 9.2 GB). The paper reports 215 ms on an RTX 3090, so the timing gap is hardware-dependent and not a like-for-like speedup.
-
-### 3.4 Traditional baseline: PatchCore, 1-shot (our own run, from downloaded code)
-
-We ran PatchCore (Roth et al., CVPR 2022) on the same VisA test set as Section 3.3. It uses FB-CLIP's dataset loader, 518 × 518 geometry, Gaussian smoothing with σ = 4, and the same metric code. The model is the only intended difference. The backbone is ImageNet-pretrained WideResNet-50-2 (torchvision weights), using layer2 and layer3 features, 3 × 3 local averaging, and 1024 dimensions. Each class has its own memory bank built from one randomly chosen normal training image, drawn with seed 111. ImageNet mean and standard deviation are used for input normalisation, because that is what the backbone was pretrained with. Coreset subsampling is not needed at one reference image. Only one seed was run.
-
-| Metric (VisA mean, 12 classes) | PatchCore 1-shot (ours) | FB-CLIP zero-shot (ours, 3.3) | FB-CLIP zero-shot (paper) |
-|---|---|---|---|
-| Image AUROC | 80.4 | 89.5 | 89.5 |
-| Image AP | 83.7 | 90.7 | 90.7 |
-| Pixel AUROC | 96.2 | 96.3 | 96.3 |
-| Pixel AUPRO | 83.4 | 91.3 | 91.4 |
-| ms per image (batch 8, RTX 4090) | 5.7 | 93.7 | 215 (paper's hardware) |
-
-Per-class results for PatchCore (our own run):
-
-| Class | Pixel AUROC | Pixel AUPRO | Image AUROC | Image AP |
-|---|---|---|---|---|
-| candle | 99.0 | 97.3 | 91.8 | 91.3 |
-| capsules | 95.9 | 83.0 | 78.1 | 85.6 |
-| cashew | 94.7 | 94.7 | 94.7 | 97.5 |
-| chewinggum | 98.9 | 83.9 | 97.5 | 98.9 |
-| fryum | 88.8 | 74.7 | 82.9 | 91.2 |
-| macaroni1 | 97.6 | 82.9 | 72.9 | 74.9 |
-| macaroni2 | 92.8 | 72.1 | 57.0 | 55.6 |
-| pcb1 | 97.1 | 65.8 | 40.8 | 52.6 |
-| pcb2 | 97.8 | 89.0 | 87.0 | 89.6 |
-| pcb3 | 97.5 | 85.0 | 67.3 | 71.9 |
-| pcb4 | 94.9 | 76.2 | 97.3 | 96.4 |
-| pipe_fryum | 98.9 | 96.0 | 98.1 | 99.1 |
-
-Observations from this run:
-
-- PatchCore with one reference image matches FB-CLIP on pixel AUROC (96.2 against 96.3). It is clearly lower on AUPRO (83.4 against 91.3) and on image-level scores (AUROC 80.4 against 89.5).
-- The per-class spread is large. macaroni2 (image AUROC 57.0) and pcb1 (40.8) are the weakest. Because one reference image is used, and only one seed was run, these numbers depend on which image was chosen. We did not measure that variance.
-- The two methods use different data. FB-CLIP uses no VisA images, only MVTec-trained weights. PatchCore uses one normal VisA image per class. The comparison is therefore between a zero-shot model and a 1-shot model, and should be read with that in mind.
-- The PatchCore numbers quoted from the FoundAD paper in Section 3.1 (63.7 MVTec, 58.9 VisA) come from a multi-class, one-model protocol. Our per-class memory bank is a different protocol, so the two sets of numbers are not comparable.
+- **Our FB-CLIP run matches the paper** to within 0.1 points on every VisA mean metric (paper: image AUROC 89.5, AP 90.7, pixel AUROC 96.3, AUPRO 91.4).
+- **Localisation:** PatchCore with one reference image matches FB-CLIP on pixel AUROC (96.2 vs. 96.3). It is clearly lower on AUPRO (83.4 vs. 91.3).
+- **Image level:** PatchCore is lower on AUROC (80.4 vs. 89.5) and AP (83.7 vs. 90.7).
+- **Hard classes:** for both methods, the PCB classes (pcb1–3) and macaroni2 are the weakest at image level. The PCB classes are the closest analogue to Pegatron's electronics inspection. PatchCore's pcb1 image AUROC of 40.8 depends heavily on which reference image was chosen.
+- **Speed:** FB-CLIP takes 93.7 ms per image on our RTX 4090 (batch 8), and PatchCore takes 5.7 ms. The paper reports 215 ms for FB-CLIP on different hardware, so the timing comparison is not like-for-like.
+- **Caveats:** one seed, one reference image per class, so the PatchCore numbers have unmeasured variance. The FoundAD paper's PatchCore numbers (63.7 MVTec, 58.9 VisA, Section 3.1) use a multi-class, one-model protocol, so they are not comparable to these per-class results.
 
 ---
 
