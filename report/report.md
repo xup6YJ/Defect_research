@@ -85,8 +85,6 @@ The field has moved along three axes: from **text-driven** zero-shot (2023–202
 
 **Stage 3 — Explanation and triage:** Multimodal LLMs (MMAD benchmark [15]) to describe a defect in words and route it to a human. These are useful for operator support but not yet reliable enough to make pass/fail decisions alone.
 
-Our own PoC runs cover Stage 0 (FB-CLIP, matching the paper's VisA numbers) and Stage 1 (FoundAD, not reproduced). Stages 2 and 3 are future work.
-
 ---
 
 ## 3. Comparison with traditional techniques
