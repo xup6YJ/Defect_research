@@ -144,13 +144,9 @@ Key points:
 
 ### 4.3 Cautions
 
-- **Internal data is required.** We do not know Pegatron's inspection lines, defect rates or current systems. Every proposal above needs validation on internal data before use.
 - **The threshold decides the result as much as the model does.** A threshold set on too few good boards gives frequent false alarms or misses. Measure the false-alarm rate on good boards from each line before use.
 - **PCB-type boards are the weakest case.** In our PoC run, image AUROC on pcb1–3 is 70.9–83.4, so a new defect on a board may be missed. Keep human review on every board, not only on the flagged ones.
 - **Automotive electronics.** Automotive electronics is a stated growth area, and PCBs are the hardest class in our PoC run. VisA contains no automotive product, so the PoC numbers do not transfer directly. Evaluate on Pegatron's own board images before any use. FB-CLIP's pixel AUPRO (91.3 on our VisA run) supports only a localization aid; accept/reject decisions use calibrated thresholds.
-- **Multi-site rollout.** With plants in at least nine locations (per public sources), one site's good-part images may not match another's lighting or fixtures. This is our inference, not the result of a site survey. Calibrate thresholds per line, using that line's good parts, and use fixed thresholds rather than per-image min–max normalization, which shows red regions even on good parts.
-- **No fine-tuning within this method.** Fine-tuning on Pegatron data turns the approach into supervised or few-shot learning and changes what the results mean. If it is needed, report it as a different method.
-- **Match the input setup.** Resolution, crop and preprocessing must match Section 3.3, or results cannot be compared with the PoC.
 - **Check speed and memory against the line.** In our run, inference took 93.7 ms per image on an RTX 4090 (10.7 FPS) with 9.2 GB of GPU memory at batch size 8. Compare this with the line's cycle time and the hardware available at the site. The paper's 215 ms figure is from an RTX 3090 and is not directly comparable.
 - **Expect domain shift.** The released weights were trained on MVTec, and our VisA results are zero-shot. Pegatron's boards are a further shift, so measure performance on them instead of assuming the VisA numbers carry over.
 - **Confirm the weights' licence.** The code is listed as MIT in the references, but this report does not establish the licence of the released weights. Confirm it before industrial use.
