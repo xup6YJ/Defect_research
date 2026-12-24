@@ -28,12 +28,6 @@ Zhai et al. (arXiv:2510.01934) build on the observation that the L2 distance bet
 - **Manifold projector:** a lightweight nonlinear projector, trained with minimal normal images, maps features of an anomalous image back toward the normal manifold; the distance before and after projection serves as the anomaly score.
 - **Experimental validation:** the pipeline is competitive in the multi-class, few-shot setting on MVTec-AD and VisA.
 
-The method steps are:
-
-1. Synthesize anomalies on normal training images with a CutPaste-style augmentation restricted to foreground regions (σ = 0.5).
-2. Train a 6-layer ViT projector that maps the features of the synthetic-anomaly image back to the features of the normal image, using only L2 loss.
-3. At test time, score each patch by the distance between its feature and its projected feature, and take the mean of the top-K patch scores as the image score (K = 10 for MVTec-AD, 6 for VisA).
-
 The backbone is DINOv3 ViT-B/16 (Siméoni et al., 2025). The method uses no text prompts. The authors report 1-shot VisA results of I-AUROC 92.6, P-AUROC 99.7 and PRO 98.0, and 1-shot MVTec-AD results of I-AUROC 96.1, P-AUROC 96.8 and PRO 92.8. These are the paper's numbers and we have not reproduced them (see Section 3.4).
 
 ### 1.3 Survey of the wider line of work (2023–2026)
