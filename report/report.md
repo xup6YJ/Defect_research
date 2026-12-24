@@ -1,6 +1,6 @@
 # Assignment 1: AI Technical Roadmap Survey — Zero- and Few-Shot Industrial Defect Detection
 
-**Status:** Draft. Sections 1, 2 and 4 are complete. Section 3 is partial: the quantitative comparison depends on PoC runs that are still in progress, and this draft says so where it applies.
+**Status:** Draft. Sections 1–4 are written. Section 3 includes the FB-CLIP reproduction (matches the paper) and a FoundAD reproduction that did not match, which is reported as such. Section 4 is framed as a proposal and still needs confirmation against Pegatron's actual lines.
 
 **AI tools used:** Claude Code (coding assistant, file and shell automation), WebSearch (literature lookup), gdown and curl (downloads). All tools are free-tier usage as stated in the assignment rules. See the presentation for the full tool list and how each was used.
 
@@ -85,7 +85,33 @@ These are the authors' numbers under their own protocols. They are not directly 
 
 ### 3.3 PoC results
 
-**Pending.** FB-CLIP zero-shot evaluation on VisA (MVTec-trained weights, official test script) is still running. Results will be added here with the full per-class table and inference time.
+We ran the official FB-CLIP test script on VisA with the released MVTec-trained weights (zero-shot: no VisA data used for training), at 518 × 518 with the authors' settings (depth 9, n_ctx 12, t_n_ctx 4, σ = 4, Gaussian filtering).
+
+| Metric | Ours (mean of 12 classes) | Paper (VisA, Table 1) |
+|---|---|---|
+| Image AUROC | 89.5 | 89.5 |
+| Image AP | 90.7 | 90.7 |
+| Pixel AUROC | 96.3 | 96.3 |
+| Pixel AUPRO | 91.3 | 91.4 |
+
+Per-class results:
+
+| Class | Pixel AUROC | Pixel AUPRO | Image AUROC | Image AP |
+|---|---|---|---|---|
+| candle | 98.8 | 95.9 | 92.1 | 93.5 |
+| capsules | 97.3 | 91.1 | 94.2 | 97.1 |
+| cashew | 96.5 | 97.1 | 94.3 | 97.5 |
+| chewinggum | 99.5 | 94.0 | 98.6 | 99.4 |
+| fryum | 96.1 | 94.0 | 97.0 | 98.7 |
+| macaroni1 | 99.5 | 96.8 | 89.6 | 90.6 |
+| macaroni2 | 98.7 | 90.8 | 76.0 | 76.5 |
+| pcb1 | 93.6 | 86.3 | 83.4 | 83.4 |
+| pcb2 | 92.6 | 80.9 | 81.3 | 80.5 |
+| pcb3 | 89.5 | 81.7 | 70.9 | 74.7 |
+| pcb4 | 95.5 | 90.7 | 96.8 | 96.8 |
+| pipe_fryum | 98.2 | 96.2 | 99.4 | 99.7 |
+
+The aggregate matches the paper to within 0.1 points on every metric we compare, which indicates the released weights and the official script reproduce as reported. Per-class variance is large: PCB boards (pcb1–3) and macaroni2 are the hardest for image-level detection, and the PCB classes are the closest analogue to Pegatron's electronics inspection. Speed on our RTX 4090 is 93.7 ms per image at batch size 8 (10.7 FPS, peak GPU memory 9.2 GB). The paper reports 215 ms on an RTX 3090, so the timing gap is hardware-dependent and not a like-for-like speedup.
 
 ### 3.4 FoundAD reproduction — not reproduced
 
