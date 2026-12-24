@@ -22,7 +22,13 @@ The paper reports zero-shot results on 7 industrial and 9 medical datasets (per 
 
 ### 1.2 FoundAD (ICLR 2026) — few-shot, 1 to 4 normal images
 
-Zhai et al. (arXiv:2510.01934) observe that the L2 distance between a foundation encoder's embedding of an image and the embedding of its defect-free version grows with the anomaly area. They exploit this with a **manifold projector**:
+Zhai et al. (arXiv:2510.01934) build on the observation that the L2 distance between a foundation encoder's embedding of an image and the embedding of its defect-free version grows with the anomaly area. The paper states three contributions:
+
+- **Correlation finding:** for foundation visual encoders, embedding distance correlates with the amount of anomalous area in an image.
+- **Manifold projector:** a lightweight nonlinear projector, trained with minimal normal images, maps features of an anomalous image back toward the normal manifold; the distance before and after projection serves as the anomaly score.
+- **Experimental validation:** the pipeline is competitive in the multi-class, few-shot setting on MVTec-AD and VisA.
+
+The method steps are:
 
 1. Synthesize anomalies on normal training images with a CutPaste-style augmentation restricted to foreground regions (σ = 0.5).
 2. Train a 6-layer ViT projector that maps the features of the synthetic-anomaly image back to the features of the normal image, using only L2 loss.
