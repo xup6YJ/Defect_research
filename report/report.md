@@ -135,7 +135,7 @@ Key points:
 
 ### 4.2 Proposal
 
-**Server platform boards (AS205-2T1, AS400-2A1): new board designs with no labeled defects yet.** New server platforms are new board designs, so their defect types may have no labeled examples at launch (our inference; Pegatron's line data was not checked). FB-CLIP does not learn the defect class: it scores each image against normal and abnormal text prototypes, so the screen can start the same day with no training and no collection step. Use it as follows.
+**Server platform boards (AS205-2T1, AS400-2A1): new board designs with no labeled defects yet.** New server platforms are new board designs, so their defect types may have no labeled examples at launch (our inference; Pegatron's line data was not checked). FB-CLIP does not learn the defect class: it scores each image against normal and abnormal text prototypes, so the model itself needs no training on Pegatron data. The decision threshold, however, is calibrated on a small set of good boards from the line (step 2 below), so a small amount of target data is still needed before use. Use it as follows.
 
 1. **Score incoming images.** Run the released FB-CLIP on each board image at 518 × 518 with the authors' settings from Section 3.3. Each image receives an anomaly score and a pixel heatmap.
 2. **Set image-level thresholds.** The model outputs scores, not decisions. Choose thresholds on a small set of confirmed good boards from the same line (pilot or early production units), and check them on a small labeled set of good and defective boards. These sets are used for calibration and evaluation only, not for training.
