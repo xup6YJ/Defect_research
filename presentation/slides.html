@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page { size: 297mm 167mm; margin: 0; }
+body { margin:0; font-family:'Liberation Sans', 'DejaVu Sans', sans-serif; color:#111; }
+.s { width:297mm; height:167mm; box-sizing:border-box; padding:14mm 18mm; page-break-after:always; overflow:hidden; position:relative; }
+.s:last-child { page-break-after:auto; }
+h1 { font-size:28pt; margin:0 0 6mm; color:#0b3d62; }
+h2 { font-size:20pt; margin:0 0 4mm; color:#0b3d62; }
+p, li { font-size:13pt; line-height:1.35; }
+ul { margin:0; padding-left:6mm; } li { margin:1.2mm 0; }
+table { border-collapse:collapse; font-size:11.5pt; margin-top:3mm; }
+th, td { border:1px solid #999; padding:1.5mm 3mm; } th { background:#e8eef4; }
+.tag { font-size:10pt; color:#666; position:absolute; bottom:6mm; left:18mm; }
+.cover { background:#0b3d62; color:#fff; } .cover h1 { color:#fff; font-size:34pt; } .cover p { font-size:16pt; }
+</style></head><body>
+
+<div class="s cover"><h1>Assignment 1: AI Technical Roadmap Survey</h1>
+<p>Zero- and few-shot industrial defect detection</p>
+<p style="margin-top:14mm">Topic: FB-CLIP (CVPR 2026) and FoundAD (ICLR 2026)<br>Repo: github.com/xup6YJ/Defect_research</p></div>
+
+<div class="s"><h2>1. AI tools used</h2>
+<ul>
+<li><b>Claude Code</b> (coding assistant): wrote the evaluation scripts, ran experiments, drafted the report. Model: Claude Haiku 5.5, free tier (per the author).</li>
+<li><b>WebSearch</b>: literature lookup for papers and venues. Secondary-source numbers are flagged in the report.</li>
+<li><b>gdown / curl</b>: automated download of the VisA dataset and released checkpoints.</li>
+<li><b>Git + GitHub</b>: versioned commits pushed after each change.</li>
+</ul>
+<p style="margin-top:5mm">Automation: one script builds the VisA layout and metadata from the raw release; the evaluation scripts produce per-class tables automatically.</p>
+</div>
+
+<div class="s"><h2>2. Task and selected papers</h2>
+<ul>
+<li><b>Requirement:</b> survey a field, 3–5 page technical report, roadmap, comparison with traditional methods, industry application, PoC optional but valued.</li>
+<li><b>FB-CLIP (CVPR 2026):</b> zero-shot anomaly detection with CLIP. No normal or defect images needed.</li>
+<li><b>FoundAD (ICLR 2026):</b> few-shot detection with DINOv3 manifold projection. 1–4 normal images.</li>
+<li><b>Constraint from the author:</b> no training, no gated-weight requests. Inference with released weights only.</li>
+</ul></div>
+
+<div class="s"><h2>3. FB-CLIP reproduction (VisA, zero-shot)</h2>
+<p>Official test script, MVTec-trained weights, no VisA data used for training.</p>
+<table><tr><th>Metric</th><th>Ours</th><th>Paper</th></tr>
+<tr><td>Image AUROC</td><td>89.5</td><td>89.5</td></tr>
+<tr><td>Image AP</td><td>90.7</td><td>90.7</td></tr>
+<tr><td>Pixel AUROC</td><td>96.3</td><td>96.3</td></tr>
+<tr><td>Pixel AUPRO</td><td>91.3</td><td>91.4</td></tr></table>
+<p style="margin-top:4mm">Weakest classes: pcb3 (image AUROC 70.9), macaroni2 (76.0). Speed on RTX 4090: 93.7 ms per image.</p>
+</div>
+
+<div class="s"><h2>4. FoundAD: not reproduced</h2>
+<ul>
+<li>Official 1-shot VisA checkpoint and projector code, inference only.</li>
+<li>One change: timm DINOv3 instead of the gated Meta loader (same LVD-1689M weights, different implementation).</li>
+<li>Mean image AUROC about 55 across 12 classes, far below the paper's 92.6.</li>
+<li>Tried block indices 8 and 10 and no-norm on two classes. None matched.</li>
+<li>Reported as not reproduced. Likely cause is the feature implementation, not verified.</li>
+</ul></div>
+
+<div class="s"><h2>5. Roadmap</h2>
+<ul>
+<li><b>Stage 0 (no normal images):</b> zero-shot CLIP methods: WinCLIP, AnomalyCLIP, AdaCLIP, AA-CLIP, FB-CLIP.</li>
+<li><b>Stage 1 (1–4 normal images):</b> foundation-feature methods: AnomalyDINO, FoundAD, PatchEAD.</li>
+<li><b>Stage 2 (production data):</b> supervised or semi-supervised models, few-shot kept as fallback.</li>
+<li><b>Stage 3 (explanation):</b> multimodal LLMs, benchmarked by MMAD (39,672 questions, ICLR 2025).</li>
+</ul></div>
+
+<div class="s"><h2>6. Application at Pegatron</h2>
+<ul>
+<li><b>Day 0:</b> zero-shot flagging on first runs of a new board. All flags go to human review.</li>
+<li><b>Day 1–7:</b> patch-level few-shot model from first good parts. Calibrate thresholds on good parts, not per-image min–max.</li>
+<li><b>Steady state:</b> supervised model as defect labels accumulate. Few-shot model stays as fallback.</li>
+<li><b>Proposal only:</b> needs confirmation against actual production lines.</li>
+</ul></div>
+
+<div class="s"><h2>7. Limits and next steps</h2>
+<ul>
+<li>FoundAD reproduction is open. Needs the official DINOv3 feature path to resolve.</li>
+<li>Some paper numbers come from secondary sources and must be checked against originals.</li>
+<li>Reference list is incomplete. Full bibliographic details to be added.</li>
+<li>Live demo: not built yet.</li>
+</ul></div>
+
+</body></html>
