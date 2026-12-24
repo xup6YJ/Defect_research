@@ -2,7 +2,7 @@
 
 **Status:** Draft. Sections 1–4 are written. Section 3 includes the FB-CLIP reproduction (matches the paper) and a FoundAD reproduction that did not match, which is reported as such. Section 4 is framed as a proposal and still needs confirmation against Pegatron's actual lines.
 
-**AI tools used:** Claude Code (coding assistant, file and shell automation), WebSearch (literature lookup), gdown and curl (downloads). All tools are free-tier usage as stated in the assignment rules. See the presentation for the full tool list and how each was used.
+**AI tools used:** Claude Code (coding assistant, file and shell automation) running Claude Haiku 5.5 on the author's free-tier plan; WebSearch (literature lookup); gdown and curl (downloads). See the presentation for the full tool list and how each was used.
 
 ---
 
