@@ -4,20 +4,24 @@
 
 **Contents**
 
-1. Problems, methods and contributions of the reviewed papers
-   - 1.1 FB-CLIP (CVPR 2026)
-   - 1.2 FoundAD (ICLR 2026)
-   - 1.3 Survey of the wider line of work (2023–2026)
-2. Technical roadmap
-3. Comparison with traditional techniques
-   - 3.1 Traditional baselines
-   - 3.2 What the newer methods change
-   - 3.3 Comparison on VisA: FB-CLIP vs. PatchCore
-4. Application to industrial scenarios at Pegatron
-   - 4.1 Background
-   - 4.2 Proposal
-   - 4.3 Cautions
-References
+**1. Problems, methods and contributions of the reviewed papers**  
+&emsp;1.1 FB-CLIP (CVPR 2026)  
+&emsp;1.2 FoundAD (ICLR 2026)  
+&emsp;1.3 Survey of the wider line of work (2023–2026)
+
+**2. Technical roadmap**
+
+**3. Comparison with traditional techniques**  
+&emsp;3.1 Traditional baselines  
+&emsp;3.2 What the newer methods change  
+&emsp;3.3 Comparison on VisA: FB-CLIP vs. PatchCore
+
+**4. Application to industrial scenarios at Pegatron**  
+&emsp;4.1 Background  
+&emsp;4.2 Proposal  
+&emsp;4.3 Cautions
+
+**References**
 
 ---
 
