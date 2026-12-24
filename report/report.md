@@ -75,16 +75,16 @@ MMAD [15] contributes a benchmark of 39,672 questions over 8,366 industrial imag
 
 ## 2. Technical roadmap
 
-The field has moved along three axes: from **text-driven** zero-shot methods (2023–2025) to **vision-only** foundation features (2024–2026), and from **image-level scores** to **patch-level manifold or memory scoring**. The roadmap below orders methods by how many normal images a team has on hand. Each method lists its venue and year, and each stage states its limitation in bold.
+The field has moved along three axes: from **text-driven** zero-shot methods (2023–2025) to **vision-only** foundation features (2024–2026), and from **image-level scores** to **patch-level manifold or memory scoring**. The roadmap below orders method categories by how many normal images a team has on hand. Each method lists its venue and year, and each category states its limitation in bold.
 
-| Stage | Methods (venue, year) | **Limitation** |
+| Method category | Methods (venue, year) | **Limitation** |
 |---|---|---|
-| **0 — Cold start** (no normal images) | WinCLIP (CVPR 2023) [5]; AnomalyCLIP (ICLR 2024) [7]; AdaCLIP (ECCV 2024) [8]; AA-CLIP (CVPR 2025) [11]; FB-CLIP (CVPR 2026) [1] | Fine defects and low-shot segmentation stay weak (WinCLIP F1-max below 60%); results depend on auxiliary training data and can overfit; FB-CLIP needs 3.3 GB and 215 ms per image and over-responds to PCB appearance changes |
-| **1 — First normal samples** (1–4 images) | AnomalyDINO (WACV 2025) [10]; FoundAD (ICLR 2026) [3]; PatchEAD (WACV 2026) [14]; PatchCore (CVPR 2022) [17] | Results depend on the reference image and on how well pretrained features transfer; orientation changes, non-visual anomalies and very small defects are missed; AnomalyDINO is at chance level on semantic cable swaps |
-| **2 — Production** (hundreds of normal images, few defects) | CutPaste (CVPR 2021) [22] | Synthetic defects are only a rough proxy for real ones; training is sensitive to learning rate and early stopping |
-| **3 — Explanation and triage** | MMAD benchmark (ICLR 2025) [15] | Multimodal LLMs are weak on fine-grained industrial knowledge; benchmark labels need human checks; only one commercial model was tested, because of cost |
+| **Zero-shot vision-language** (no normal images) | WinCLIP (CVPR 2023) [5]; AnomalyCLIP (ICLR 2024) [7]; AdaCLIP (ECCV 2024) [8]; AA-CLIP (CVPR 2025) [11]; FB-CLIP (CVPR 2026) [1] | Fine defects and low-shot segmentation stay weak (WinCLIP F1-max below 60%); results depend on auxiliary training data and can overfit; FB-CLIP needs 3.3 GB and 215 ms per image and over-responds to PCB appearance changes |
+| **Few-shot foundation features** (1–4 normal images) | AnomalyDINO (WACV 2025) [10]; FoundAD (ICLR 2026) [3]; PatchEAD (WACV 2026) [14]; PatchCore (CVPR 2022) [17] | Results depend on the reference image and on how well pretrained features transfer; orientation changes, non-visual anomalies and very small defects are missed; AnomalyDINO is at chance level on semantic cable swaps |
+| **Self-supervised training** (hundreds of normal images) | CutPaste (CVPR 2021) [22] | Synthetic defects are only a rough proxy for real ones; training is sensitive to learning rate and early stopping |
+| **Multimodal LLM triage** | MMAD benchmark (ICLR 2025) [15] | Multimodal LLMs are weak on fine-grained industrial knowledge; benchmark labels need human checks; only one commercial model was tested, because of cost |
 
-Stage 3 is a benchmark rather than a deployable method. It shows that current models are useful for operator support, not for pass/fail decisions.
+The multimodal LLM row is a benchmark rather than a deployable method. It shows that current models are useful for operator support, not for pass/fail decisions.
 
 ---
 

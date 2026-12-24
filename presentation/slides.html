@@ -54,13 +54,13 @@ th, td { border:1px solid #999; padding:1.5mm 3mm; } th { background:#e8eef4; }
 <li>Reported as not reproduced. Likely cause is the feature implementation, not verified.</li>
 </ul></div>
 
-<div class="s"><h2>5. Roadmap (by normal images available)</h2>
+<div class="s"><h2>5. Roadmap (by method category)</h2>
 <table style="font-size:10.5pt; width:100%">
-<tr><th style="width:20%">Stage</th><th style="width:42%">Methods (venue, year)</th><th><b>Limitation</b></th></tr>
-<tr><td><b>0</b> no normal images</td><td>WinCLIP (CVPR 2023), AnomalyCLIP (ICLR 2024), AdaCLIP (ECCV 2024), AA-CLIP (CVPR 2025), FB-CLIP (CVPR 2026)</td><td>Fine defects and low-shot segmentation stay weak; results depend on auxiliary data; FB-CLIP needs 3.3 GB, 215 ms</td></tr>
-<tr><td><b>1</b> 1–4 normal images</td><td>AnomalyDINO (WACV 2025), FoundAD (ICLR 2026), PatchEAD (WACV 2026), PatchCore (CVPR 2022)</td><td>Depends on reference image and feature transfer; orientation changes and very small defects missed</td></tr>
-<tr><td><b>2</b> hundreds of normal images</td><td>CutPaste (CVPR 2021)</td><td>Synthetic defects are a rough proxy for real ones</td></tr>
-<tr><td><b>3</b> explanation</td><td>MMAD benchmark (ICLR 2025)</td><td>Weak fine-grained industrial knowledge; labels need human checks</td></tr>
+<tr><th style="width:22%">Method category</th><th style="width:42%">Methods (venue, year)</th><th><b>Limitation</b></th></tr>
+<tr><td><b>Zero-shot vision-language</b><br>no normal images</td><td>WinCLIP (CVPR 2023), AnomalyCLIP (ICLR 2024), AdaCLIP (ECCV 2024), AA-CLIP (CVPR 2025), FB-CLIP (CVPR 2026)</td><td>Fine defects and low-shot segmentation stay weak; results depend on auxiliary data; FB-CLIP needs 3.3 GB, 215 ms</td></tr>
+<tr><td><b>Few-shot foundation features</b><br>1–4 normal images</td><td>AnomalyDINO (WACV 2025), FoundAD (ICLR 2026), PatchEAD (WACV 2026), PatchCore (CVPR 2022)</td><td>Depends on reference image and feature transfer; orientation changes and very small defects missed</td></tr>
+<tr><td><b>Self-supervised training</b><br>hundreds of normal images</td><td>CutPaste (CVPR 2021)</td><td>Synthetic defects are a rough proxy for real ones</td></tr>
+<tr><td><b>Multimodal LLM triage</b></td><td>MMAD benchmark (ICLR 2025)</td><td>Weak fine-grained industrial knowledge; labels need human checks</td></tr>
 </table></div>
 
 <div class="s"><h2>6. Application at Pegatron</h2>
