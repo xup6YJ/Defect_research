@@ -35,20 +35,20 @@ The backbone is DINOv3 ViT-B/16 (Siméoni et al., 2025). The method uses no text
 | Year | Venue | Method | Core idea | Setting |
 |---|---|---|---|---|
 | 2023 | CVPR | WinCLIP | Sliding-window CLIP patch–text matching | Zero/few-shot |
-| 2023 | CVPR | VAND | Vision-only zero-shot with text | Zero-shot |
+| 2023 | CVPR (VAND workshop) | VAND | Visual anomaly and novelty detection challenge | Zero/few-shot |
 | 2024 | ICLR | AnomalyCLIP | Object-agnostic learnable prompts | Zero-shot |
-| 2024 | ECCV | AdaCLIP | Hybrid learnable prompts | Zero-shot |
-| 2024 | ICLR | MuSc* | Mutual scoring of unlabeled images, training-free | Zero-shot |
-| 2024 | arXiv | AnomalyDINO* | Patch-level DINOv2 kNN scoring | One-shot |
-| 2025 | CVPR | AA-CLIP | Adapting CLIP for anomaly-aware features | Zero-shot |
-| 2025 | MM | AF-CLIP | Neighborhood aggregation in CLIP features | Zero-shot |
-| 2025 | ICCV | FAPrompt | Foreground-aware prompting | Zero-shot |
-| 2025 | arXiv | PatchEAD* | Patch-only few-shot detector | Few-shot |
-| 2025 | ICLR | MMAD (benchmark)* | Multimodal LLM evaluation on industrial anomaly questions | Benchmark |
+| 2024 | ECCV | AdaCLIP | Hybrid (static + dynamic) learnable prompts | Zero-shot |
+| 2024 | ICLR | MuSc | Mutual scoring of unlabeled images, training-free | Zero-shot |
+| 2024 | arXiv | AnomalyDINO | Patch-level DINOv2 nearest-neighbour scoring | One-shot |
+| 2025 | CVPR | AA-CLIP | Anomaly-aware text anchors plus residual adapters | Zero-shot |
+| 2025 | MM | AF-CLIP | Anomaly-focused CLIP adaptation with learnable prompts | Zero-shot |
+| 2025 | ICCV | FAPrompt | Fine-grained abnormality prompt learning | Zero-shot |
+| 2025 | arXiv | PatchEAD | Patch-only, unified visual prompting framework | Few-shot |
+| 2025 | ICLR | MMAD (benchmark) | Multimodal LLM evaluation on industrial anomaly questions | Benchmark |
 | 2026 | CVPR | FB-CLIP | Foreground–background disentanglement | Zero-shot |
 | 2026 | ICLR | FoundAD | Feature manifold projection | Few-shot |
 
-\* Venue or number confirmed only from a secondary source (search snippet). The rest are taken from the comparison table in the FB-CLIP paper or the FoundAD paper.
+Venues and authors for all entries were checked against arXiv abstract pages, the ICLR proceedings, or the CVF open-access pages, except VAND (see References). Method descriptions for AA-CLIP, AF-CLIP and FAPrompt were corrected after checking the original papers; an earlier draft had mislabelled them.
 
 MMAD (arXiv:2410.09453) contributes a benchmark of 39,672 questions over 8,366 industrial images, covering seven subtasks. Its results show that commercial multimodal LLMs perform best but still weakly on fine-grained industrial knowledge and on comparing multiple images.
 
@@ -137,9 +137,20 @@ Expected value: fewer escapes during new-product ramp-up, and an earlier signal 
 
 ## References
 
-- Hu et al., *FB-CLIP: Fine-Grained Zero-Shot Anomaly Detection with Foreground-Background Disentanglement*, CVPR 2026. arXiv:2603.19608.
-- Zhai et al., *Foundation Visual Encoders Are Secretly Few-Shot Anomaly Detectors*, ICLR 2026. arXiv:2510.01934. Code: github.com/ymxlzgy/FoundAD (MIT).
-- Siméoni et al., *DINOv3*, 2025.
-- Jiang et al., *MMAD: A Comprehensive Benchmark for Multimodal Large Language Models in Industrial Anomaly Detection*, ICLR 2025. arXiv:2410.09453.
-- Jeong et al., *WinCLIP*, CVPR 2023. Zhou et al., *AnomalyCLIP*, ICLR 2024. Roth et al., *PatchCore*, CVPR 2022. Li et al., *CutPaste*, CVPR 2021.
-- Additional works cited in the table (AdaCLIP, AA-CLIP, AF-CLIP, FAPrompt, VAND, AnomalyDINO, MuSc, PatchEAD) are as listed in the FB-CLIP and FoundAD comparison tables or secondary sources marked in Section 1.3. Full bibliographic details to be verified before submission.
+- Cao, Y., Zhang, J., Frittoli, L., Cheng, Y., Shen, W., and Boracchi, G. (2024). AdaCLIP: Adapting CLIP with hybrid learnable prompts for zero-shot anomaly detection. In *Proc. ECCV 2024*. arXiv:2407.15795.
+- Ma, W., Zhang, X., Yao, Q., Tang, F., Wu, C., Li, Y., Yan, R., Jiang, Z., and Zhou, S. K. (2025). AA-CLIP: Enhancing zero-shot anomaly detection via anomaly-aware CLIP. In *Proc. CVPR 2025*, pp. 4744–4754. arXiv:2503.06661.
+- Damm, S., Laszkiewicz, M., Lederer, J., and Fischer, A. (2024). AnomalyDINO: Boosting patch-based few-shot anomaly detection with DINOv2. arXiv:2405.14529.
+- Fang, Q., Lv, W., and Su, Q. (2025). AF-CLIP: Zero-shot anomaly detection via anomaly-focused CLIP adaptation. In *Proc. ACM MM 2025*, pp. 4846–4855. arXiv:2507.19949.
+- Hu, M., Huo, Y., Dou, M., Yin, J., Zhao, P., Wang, Y., Hu, C., Hu, B., and Wang, Q. (2026). FB-CLIP: Fine-grained zero-shot anomaly detection with foreground-background disentanglement. In *Proc. CVPR 2026*, pp. 35659–35669. arXiv:2603.19608. Code: github.com/Xi-Mu-Yu/FB-CLIP (MIT).
+- Jeong, J., Zou, Y., Kim, T., Zhang, D., Ravichandran, A., and Dabeer, O. (2023). WinCLIP: Zero-/few-shot anomaly classification and segmentation. In *Proc. CVPR 2023*. arXiv:2303.14814.
+- Jiang, X., Li, J., Deng, H., Liu, Y., Gao, B.-B., Zhou, Y., Li, J., Wang, C., and Zheng, F. (2025). MMAD: A comprehensive benchmark for multimodal large language models in industrial anomaly detection. In *Proc. ICLR 2025*. arXiv:2410.09453.
+- Li, C.-L., Sohn, K., Yoon, J., and Pfister, T. (2021). CutPaste: Self-supervised learning for anomaly detection and localization. In *Proc. CVPR 2021*. arXiv:2104.04015.
+- Li, X., Huang, Z., Xue, F., and Zhou, Y. (2024). MuSc: Zero-shot industrial anomaly classification and segmentation with mutual scoring of the unlabeled images. In *Proc. ICLR 2024*. arXiv:2401.16753. Code: github.com/xrli-U/MuSc.
+- Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., Krueger, G., and Sutskever, I. (2021). Learning transferable visual models from natural language supervision. In *Proc. ICML 2021*. arXiv:2103.00020.
+- Roth, K., Pemula, L., Zepeda, J., Schölkopf, B., Brox, T., and Gehler, P. (2022). Towards total recall in industrial anomaly detection. In *Proc. CVPR 2022*. arXiv:2106.08265.
+- Siméoni, O., Vo, H. V., Seitzer, M., Baldassarre, F., Oquab, M., Jose, C., et al. (2025). DINOv3. arXiv:2508.10104.
+- Huang, P.-H., Li, J.-L., Huang, P.-H., Chang, M.-C., and Chen, W.-C. (2025). PatchEAD: Unifying industrial visual prompting frameworks for patch-exclusive anomaly detection. arXiv:2509.25856.
+- Visual Anomaly and Novelty Detection (VAND) challenge, CVPR 2023 Workshop. Overview page: openaccess.thecvf.com/CVPR2023_workshops/VAND. **Unverified:** we could not locate a single citable paper with confirmed authors for the VAND entry in Section 1.3. Either cite the specific challenge report or drop the row before submission.
+- Zhai, G., Zhou, Y., Deng, X., Heckler, L., Navab, N., and Busam, B. (2026). Foundation visual encoders are secretly few-shot anomaly detectors. In *Proc. ICLR 2026*. arXiv:2510.01934. Code: github.com/ymxlzgy/FoundAD (MIT).
+- Zhou, Q., Pang, G., Tian, Y., He, S., and Chen, J. (2024). AnomalyCLIP: Object-agnostic prompt learning for zero-shot anomaly detection. In *Proc. ICLR 2024*. arXiv:2310.18961.
+- Zhu, J., Ong, Y.-S., Shen, C., and Pang, G. (2025). Fine-grained abnormality prompt learning for zero-shot anomaly detection. In *Proc. ICCV 2025*, pp. 22241–22251. arXiv:2410.10289. Code: github.com/mala-lab/FAPrompt.
