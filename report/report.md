@@ -2,6 +2,8 @@
 
 **AI tools used:** Claude Code (coding assistant, file and shell automation) running Claude Haiku 5.5 on the author's free-tier plan; WebSearch (literature lookup); gdown and curl (downloads). See the presentation for the full tool list and how each was used.
 
+**Repository:** https://github.com/xup6YJ/Defect_research (report source, PoC scripts, explainer notes, presentation and README).
+
 **Contents**
 
 **1. Problems, methods and contributions of the reviewed papers**  
