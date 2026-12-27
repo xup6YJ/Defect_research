@@ -30,3 +30,10 @@
 - Technical roadmap 每一個方法後標示 (journal / conference, year), 並且 小標題limitation 要粗體, 看能不能圖表方式呈現
 - Technical roadmap 針對每一個method cat. 寫 limitation, 寫那個大類別overall 的limitations, 不用每篇paper都寫
 - 在report.pdf 定稿之後要生出對應的slides.pdf
+
+## Slide 撰寫格式
+- 要有頁數
+- 以ppt 檔案輸出
+- 要分別介紹兩篇paper的核心貢獻與結果
+- 對應 report.pdf 中的內容
+- 挑出report.pdf 當中最重要的幾個部分，做成約15分鐘簡報
